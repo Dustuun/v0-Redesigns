@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Meine Kochsammlung – Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────────────────────
+       DESIGN SYSTEM TOKENS
+    ───────────────────────────────────────────── */
+    :root {
+      /* Brand */
+      --brand:         #4a7c6f;
+      --brand-light:   #e8f0ee;
+      --brand-dark:    #355c52;
+
+      /* Surfaces */
+      --bg:            #f5f4f1;
+      --surface:       #ffffff;
+      --surface-2:     #f0eeeb;
+
+      /* Text */
+      --text-primary:  #1c1c1a;
+      --text-secondary:#6b6b68;
+      --text-tertiary: #9e9e9b;
+
+      /* Border */
+      --border:        #e4e2de;
+      --border-strong: #cccac6;
+
+      /* Destructive */
+      --red:           #c0392b;
+      --red-light:     #fdf0ee;
+
+      /* Accent – warm amber for favorites */
+      --amber:         #e8a020;
+
+      /* Radii */
+      --r-sm:  8px;
+      --r-md:  12px;
+      --r-lg:  16px;
+      --r-xl:  20px;
+      --r-full:9999px;
+
+      /* Shadows */
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+
+      /* Spacing */
+      --page-h: 20px;
+    }
+
+    /* ─────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mobile shell: max 430px, centred on desktop */
+    .app-shell {
+      position: relative;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─────────────────────────────────────────────
+       TOP BAR
+    ───────────────────────────────────────────── */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px var(--page-h);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-bar__logo {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-sm);
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    .top-bar__title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* ─────────────────────────────────────────────
+       SCROLL AREA
+    ───────────────────────────────────────────── */
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: 88px; /* bottom nav height + safe area */
+    }
+
+    /* ─────────────────────────────────────────────
+       SECTION
+    ───────────────────────────────────────────── */
+    .section {
+      padding: 24px var(--page-h) 0;
+    }
+
+    .section + .section {
+      padding-top: 28px;
+    }
+
+    .section__header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section__title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .section__link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    /* ─────────────────────────────────────────────
+       WEEK PLANNER
+    ───────────────────────────────────────────── */
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .week-nav__btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .week-nav__btn:active {
+      background: var(--surface-2);
+    }
+
+    .week-nav__btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .week-nav__label {
+      flex: 1;
+      text-align: center;
+    }
+
+    .week-nav__kw {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .week-nav__range {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .week-nav__current-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .week-nav__current-btn:active {
+      background: var(--surface-2);
+    }
+
+    /* Empty state – planned */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--r-lg);
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .empty-state__icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 12px;
+      color: var(--brand-light);
+      background: var(--brand-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state__icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--brand);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .empty-state__text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ─────────────────────────────────────────────
+       SHOPPING LIST CARD
+    ───────────────────────────────────────────── */
+    .shopping-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.15s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .shopping-card:active {
+      box-shadow: var(--shadow-md);
+    }
+
+    .shopping-card__icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-md);
+      background: var(--brand-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .shopping-card__icon-wrap svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--brand);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .shopping-card__label {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .shopping-card__count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      background: var(--surface-2);
+      border-radius: var(--r-full);
+      padding: 3px 9px;
+    }
+
+    .shopping-card__arrow {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-tertiary);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────────
+       RECIPE CARD ROW (horizontal scroll)
+    ───────────────────────────────────────────── */
+    .recipe-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 0 var(--page-h) 6px;
+      margin: 0 calc(-1 * var(--page-h));
+      scroll-padding-left: var(--page-h);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .recipe-scroll::-webkit-scrollbar { display: none; }
+
+    .recipe-card {
+      flex-shrink: 0;
+      width: 200px;
+      background: var(--surface);
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: box-shadow 0.15s;
+    }
+
+    .recipe-card:active {
+      box-shadow: var(--shadow-md);
+    }
+
+    .recipe-card__img-wrap {
+      position: relative;
+      width: 100%;
+      height: 130px;
+      overflow: hidden;
+    }
+
+    .recipe-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .recipe-card__img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .recipe-card__img-placeholder svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--border-strong);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .recipe-card__fav {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.88);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .recipe-card__fav svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--amber);
+      stroke: var(--amber);
+      stroke-width: 1.5;
+    }
+
+    .recipe-card__fav--empty svg {
+      fill: none;
+      stroke: var(--text-tertiary);
+    }
+
+    .recipe-card__body {
+      padding: 12px 13px 13px;
+    }
+
+    .recipe-card__variant {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      background: var(--surface-2);
+      border-radius: var(--r-full);
+      padding: 2px 8px;
+      margin-bottom: 5px;
+      letter-spacing: 0.01em;
+    }
+
+    .recipe-card__name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .recipe-card__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: var(--r-full);
+      padding: 3px 8px;
+      line-height: 1.3;
+    }
+
+    .chip--diff {
+      background: #e6f2ef;
+      color: var(--brand-dark);
+    }
+
+    .chip--meta {
+      background: var(--surface-2);
+      color: var(--text-secondary);
+    }
+
+    .chip svg {
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      flex-shrink: 0;
+    }
+
+    .recipe-card__actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .plan-btn {
+      flex: 1;
+      height: 32px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--brand);
+      background: transparent;
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .plan-btn:active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* ─────────────────────────────────────────────
+       BOTTOM NAVIGATION
+    ───────────────────────────────────────────── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 0 max(14px, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: stretch;
+      z-index: 200;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text-tertiary);
+      transition: color 0.15s;
+    }
+
+    .nav-item--active {
+      color: var(--brand);
+    }
+
+    .nav-item__icon {
+      width: 22px;
+      height: 22px;
+      position: relative;
+    }
+
+    .nav-item__icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-item--active .nav-item__icon svg {
+      stroke: var(--brand);
+    }
+
+    /* Filled variant for active home icon */
+    .nav-item--active .icon-home-fill {
+      fill: var(--brand);
+      stroke: var(--brand);
+    }
+
+    .nav-item__label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* ─────────────────────────────────────────────
+       UTILITY: divider, etc.
+    ───────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 var(--page-h);
+    }
+
+    /* ─────────────────────────────────────────────
+       SECTION PADDING BOTTOM
+    ───────────────────────────────────────────── */
+    .section--last {
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ══════════════════════════════════
+       TOP BAR
+  ══════════════════════════════════ -->
+  <header class="top-bar" role="banner">
+    <img
+      class="top-bar__logo"
+      src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/icon-512x512-WrI3tdHNsk4tBobzNWMVE4c6ybyFun.png"
+      alt="Meine Kochsammlung Logo"
+    />
+    <span class="top-bar__title">Meine Kochsammlung</span>
+  </header>
+
+  <!-- ══════════════════════════════════
+       SCROLL AREA
+  ══════════════════════════════════ -->
+  <main class="scroll-area" id="main-content">
+
+    <!-- ── GEPLANTE REZEPTE ── -->
+    <section class="section" aria-labelledby="section-planned">
+      <div class="section__header">
+        <h2 class="section__title" id="section-planned">Geplante Rezepte</h2>
+      </div>
+
+      <!-- Week navigation -->
+      <nav class="week-nav" aria-label="Wochenauswahl">
+        <button class="week-nav__btn" aria-label="Vorherige Woche">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="week-nav__label">
+          <div class="week-nav__kw">KW&nbsp;14</div>
+          <div class="week-nav__range">30.03.&nbsp;– 05.04.</div>
+        </div>
+
+        <button class="week-nav__btn" aria-label="Nächste Woche">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <button class="week-nav__current-btn" aria-label="Zur aktuellen Woche springen">Aktuell</button>
+      </nav>
+
+      <!-- Empty state – no planned recipes -->
+      <div class="empty-state" role="status" aria-live="polite">
+        <div class="empty-state__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <p class="empty-state__text">Keine Rezepte für diese Woche geplant.</p>
+      </div>
+    </section>
+
+    <!-- ── EINKAUFSLISTE ── -->
+    <section class="section" aria-labelledby="section-shopping">
+      <div class="section__header">
+        <h2 class="section__title" id="section-shopping">Einkaufsliste</h2>
+      </div>
+
+      <a href="#einkaufsliste" class="shopping-card" role="link">
+        <div class="shopping-card__icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <span class="shopping-card__label">Einkaufsliste</span>
+        <span class="shopping-card__count">0 Artikel</span>
+        <svg class="shopping-card__arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ── ZULETZT HINZUGEFÜGT ── -->
+    <section class="section section--last" aria-labelledby="section-recent">
+      <div class="section__header">
+        <h2 class="section__title" id="section-recent">Zuletzt hinzugefügt</h2>
+        <a href="#collection" class="section__link">Alle</a>
+      </div>
+
+      <div class="recipe-scroll" role="list" aria-label="Zuletzt hinzugefügte Rezepte">
+
+        <!-- Card 1: Flammkuchen -->
+        <article class="recipe-card" role="listitem" tabindex="0" aria-label="Flammkuchen, Kürbis-Variante">
+          <div class="recipe-card__img-wrap">
+            <img
+              class="recipe-card__img"
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bildschirmfoto%202026-03-31%20um%2011.09.03-ZvTTJpPrpsHLbRBZm2i1OXVxq1uHLF.png"
+              alt="Flammkuchen mit Kürbis"
+              loading="lazy"
+            />
+            <button class="recipe-card__fav" aria-label="Als Favorit markiert" aria-pressed="true">
+              <svg viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </button>
+          </div>
+          <div class="recipe-card__body">
+            <span class="recipe-card__variant">Kürbis</span>
+            <h3 class="recipe-card__name">Flammkuchen</h3>
+            <div class="recipe-card__meta">
+              <span class="chip chip--diff">Leicht</span>
+              <span class="chip chip--meta">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                25 min
+              </span>
+              <span class="chip chip--meta">2 Port.</span>
+            </div>
+            <div class="recipe-card__actions">
+              <button class="plan-btn" aria-label="Flammkuchen planen">Planen</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Apfel Zimt-Muffins -->
+        <article class="recipe-card" role="listitem" tabindex="0" aria-label="Apfel Zimt-Muffins, Normal-Variante">
+          <div class="recipe-card__img-wrap">
+            <img
+              class="recipe-card__img"
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bildschirmfoto%202026-03-31%20um%2011.10.09-Tc1YVxzLITKq7LkGUOF6SltMwsiSiv.png"
+              alt="Apfel Zimt-Muffins"
+              loading="lazy"
+            />
+            <button class="recipe-card__fav recipe-card__fav--empty" aria-label="Als Favorit markieren" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </button>
+          </div>
+          <div class="recipe-card__body">
+            <span class="recipe-card__variant">Normal</span>
+            <h3 class="recipe-card__name">Apfel Zimt-Muffins</h3>
+            <div class="recipe-card__meta">
+              <span class="chip chip--diff">Leicht</span>
+              <span class="chip chip--meta">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                40 min
+              </span>
+              <span class="chip chip--meta">12 Port.</span>
+            </div>
+            <div class="recipe-card__actions">
+              <button class="plan-btn" aria-label="Apfel Zimt-Muffins planen">Planen</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Placeholder / Big Mac Salat -->
+        <article class="recipe-card" role="listitem" tabindex="0" aria-label="Big Mac Salat, Normal-Variante">
+          <div class="recipe-card__img-wrap">
+            <img
+              class="recipe-card__img"
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bildschirmfoto%202026-03-31%20um%2011.09.06-2-PqLixoHVP9LAnmrHVe7x1iNPbKE60e.png"
+              alt="Big Mac Salat"
+              loading="lazy"
+            />
+            <button class="recipe-card__fav" aria-label="Als Favorit markiert" aria-pressed="true">
+              <svg viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </button>
+          </div>
+          <div class="recipe-card__body">
+            <span class="recipe-card__variant">Normal</span>
+            <h3 class="recipe-card__name">Big Mac Salat</h3>
+            <div class="recipe-card__meta">
+              <span class="chip chip--diff">Leicht</span>
+              <span class="chip chip--meta">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                15 min
+              </span>
+              <span class="chip chip--meta">2 Port.</span>
+            </div>
+            <div class="recipe-card__actions">
+              <button class="plan-btn" aria-label="Big Mac Salat planen">Planen</button>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /.recipe-scroll -->
+    </section>
+
+  </main><!-- /.scroll-area -->
+
+  <!-- ══════════════════════════════════
+       BOTTOM NAVIGATION
+  ══════════════════════════════════ -->
+  <nav class="bottom-nav" aria-label="Hauptnavigation">
+
+    <a href="#home" class="nav-item nav-item--active" aria-current="page">
+      <span class="nav-item__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path class="icon-home-fill" d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9.5z"/>
+          <polyline points="9 21 9 12 15 12 15 21"/>
+        </svg>
+      </span>
+      <span class="nav-item__label">Home</span>
+    </a>
+
+    <a href="#collection" class="nav-item" aria-label="Collection">
+      <span class="nav-item__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </span>
+      <span class="nav-item__label">Collection</span>
+    </a>
+
+    <a href="#profil" class="nav-item" aria-label="Profil">
+      <span class="nav-item__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </span>
+      <span class="nav-item__label">Profil</span>
+    </a>
+
+  </nav>
+
+</div><!-- /.app-shell -->
+
+</body>
+</html>
