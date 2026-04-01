@@ -6,9 +6,11 @@ import CollectionScreen from "@/components/collection-screen"
 import ProfileScreen from "@/components/profile-screen"
 import RecipeDetailScreen from "@/components/recipe-detail-screen"
 import RecipeEditorScreen from "@/components/recipe-editor-screen"
+import CookModeScreen from "@/components/cook-mode-screen"
+import LoginScreen from "@/components/login-screen"
 
 export default function Home() {
-  const [tab, setTab] = useState<"home" | "collection" | "profil" | "rezept" | "editor">("home")
+  const [tab, setTab] = useState<"home" | "collection" | "profil" | "rezept" | "editor" | "kochmodus" | "login">("home")
 
   return (
     <>
@@ -88,6 +90,22 @@ export default function Home() {
         >
           Editor
         </button>
+        <button
+          role="tab"
+          aria-selected={tab === "kochmodus"}
+          className={`preview-tab${tab === "kochmodus" ? " preview-tab--active" : ""}`}
+          onClick={() => setTab("kochmodus")}
+        >
+          Kochmodus
+        </button>
+        <button
+          role="tab"
+          aria-selected={tab === "login"}
+          className={`preview-tab${tab === "login" ? " preview-tab--active" : ""}`}
+          onClick={() => setTab("login")}
+        >
+          Login
+        </button>
       </div>
 
       <div className="preview-wrap">
@@ -96,6 +114,8 @@ export default function Home() {
         {tab === "profil"     && <ProfileScreen />}
         {tab === "rezept"     && <RecipeDetailScreen />}
         {tab === "editor"     && <RecipeEditorScreen mode="edit" />}
+        {tab === "kochmodus"  && <CookModeScreen />}
+        {tab === "login"      && <LoginScreen />}
       </div>
     </>
   )
